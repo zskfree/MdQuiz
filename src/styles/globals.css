@@ -163,6 +163,26 @@ select {
 
 .app-main {
   padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main > :not(.site-footer) {
+  flex: 0 0 auto;
+}
+
+.site-footer {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .mobile-topbar {
@@ -850,6 +870,12 @@ select {
     padding: 20px;
   }
 
+  .site-footer {
+    justify-content: flex-start;
+    font-size: 10px;
+    gap: 8px;
+  }
+
   body.quick-mode-active .app-main {
     display: flex;
     flex-direction: column;
@@ -998,357 +1024,174 @@ select {
   }
 
   .practice-page:not(.quick-mode) .question-actions {
-    margin-top: 12px;
+    gap: 10px;
+  }
+
+  .practice-page:not(.quick-mode) .question-actions .secondary-button,
+  .practice-page:not(.quick-mode) .question-actions .action-button {
+    width: 100%;
+    min-height: 42px;
+    border-radius: 12px;
+  }
+
+  .practice-page:not(.quick-mode) .feedback {
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  .practice-page:not(.quick-mode) .feedback h4 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+
+  .practice-page:not(.quick-mode) .feedback p,
+  .practice-page:not(.quick-mode) .feedback ul,
+  .practice-page:not(.quick-mode) .feedback ol {
+    margin-bottom: 0.65rem;
+  }
+
+  .practice-page:not(.quick-mode) .feedback :last-child {
+    margin-bottom: 0;
+  }
+
+  .practice-page.quick-mode {
+    height: calc(100dvh - 78px);
+    overflow: hidden;
+    gap: 12px;
+  }
+
+  .practice-page.quick-mode .quick-mode-card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .practice-page.quick-mode .question-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .practice-page.quick-mode .option-list {
+    max-height: 42vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .practice-page.quick-mode .question-actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--panel) 78%, rgba(255, 255, 255, 0));
+    padding-top: 10px;
+  }
+
+  .practice-page.quick-mode .quick-mode-progress {
+    font-size: 0.88rem;
+  }
+
+  .quick-mode-tools {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .quick-mode-tools .secondary-button,
+  .quick-mode-tools .action-button {
+    flex: 1 1 130px;
+    min-height: 38px;
+  }
+
+  .practice-page.quick-mode .quick-mode-title {
+    font-size: clamp(1.15rem, 5vw, 1.55rem);
+    line-height: 1.38;
+  }
+
+  .practice-page.quick-mode .question-body {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .practice-page.quick-mode .option-button {
+    border-radius: 12px;
+    min-height: 48px;
+  }
+
+  .practice-page.quick-mode .feedback {
+    margin-top: 8px;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.92rem;
+  }
+
+  .practice-page.quick-mode .nav-chip {
+    min-width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+
+  .practice-page.quick-mode .navigation-grid {
+    gap: 6px;
+  }
+
+  .exam-page .practice-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .exam-page .practice-progress {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  .exam-page .question-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .practice-page:not(.quick-mode) .question-actions .secondary-button,
-  .practice-page:not(.quick-mode) .question-actions .action-button {
-    min-height: 44px;
-    padding: 10px 8px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    line-height: 1.2;
+  .exam-page .question-actions .action-button,
+  .exam-page .question-actions .secondary-button {
+    width: 100%;
+    min-height: 42px;
+    border-radius: 12px;
   }
 
-  .practice-page:not(.quick-mode) .exam-submit-top {
+  .exam-page .question-actions .secondary-button:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .exam-page .exam-submit-bottom {
+    display: block;
+  }
+
+  .exam-page .exam-submit-top {
     display: none;
   }
 
-  .practice-page:not(.quick-mode) .exam-submit-bottom {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .practice-page:not(.quick-mode) .nav-panel {
+  .exam-page .nav-panel {
     gap: 10px;
   }
 
-  .practice-page:not(.quick-mode) .feedback {
-    padding: 14px;
-    font-size: 0.95rem;
-  }
-
-  .practice-page:not(.quick-mode) .feedback .muted {
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
-
-  .practice-page.quick-mode {
-    min-height: calc(100svh - 72px);
-  }
-
-  body.quick-mode-active .practice-page.quick-mode {
-    flex: 1 1 auto;
-    min-height: 0;
-    height: auto;
-    overflow: hidden;
-  }
-
-  .practice-page.quick-mode .quick-mode-card {
-    padding: 14px;
-    border-radius: 18px;
-    min-height: calc(100svh - 92px);
-  }
-
-  body.quick-mode-active .practice-page.quick-mode .quick-mode-card {
-    min-height: 0;
-    height: 100%;
-    display: flex;
-    overflow: hidden;
-  }
-
-  .practice-page.quick-mode .practice-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    min-height: 100%;
-  }
-
-  body.quick-mode-active .practice-page.quick-mode .practice-layout {
-    min-height: 0;
-    height: 100%;
-    overflow: hidden;
-  }
-
-  .practice-page.quick-mode .practice-topbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .practice-page.quick-mode .quick-mode-tools {
-    gap: 8px;
-  }
-
-  .practice-page.quick-mode .quick-mode-progress {
-    display: block;
-    font-size: 0.9rem;
-    line-height: 1.2;
-  }
-
-  .practice-page.quick-mode .quick-mode-mark-toggle,
-  .practice-page.quick-mode .quick-mode-toggle {
-    width: auto;
-    min-height: 38px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    font-size: 0.88rem;
-  }
-
-  .practice-page.quick-mode .quick-mode-title {
-    font-size: clamp(1.08rem, 4.9vw, 1.45rem);
-    line-height: 1.3;
-    margin-top: 4px;
-    margin-bottom: 8px;
-  }
-
-  .practice-page.quick-mode .question-body {
-    font-size: 0.98rem;
-    line-height: 1.5;
-    margin-top: 0;
-    margin-bottom: 10px;
-  }
-
-  .practice-page.quick-mode .markdown-content p,
-  .practice-page.quick-mode .markdown-content ul,
-  .practice-page.quick-mode .markdown-content ol,
-  .practice-page.quick-mode .markdown-content pre,
-  .practice-page.quick-mode .markdown-content blockquote {
-    margin-bottom: 0.75rem;
-  }
-
-  .practice-page.quick-mode .option-list {
-    flex: 0 0 auto;
-    align-content: start;
-    gap: 16px;
-  }
-
-  body.quick-mode-active .practice-page.quick-mode .option-list {
-    flex: 1 1 auto;
-    min-height: 0;
+  .exam-page .navigation-grid {
+    max-height: 32vh;
     overflow-y: auto;
-    overscroll-behavior: contain;
-    padding-right: 2px;
+    padding-right: 4px;
   }
 
-  .practice-page.quick-mode .option-button {
+  .diagnostics-list {
     gap: 10px;
-    padding: 14px 15px;
-    border-radius: 12px;
-    font-size: 1rem;
-    line-height: 1.35;
   }
 
-  .practice-page.quick-mode .option-button strong {
-    min-width: 1.1rem;
-    font-size: 1rem;
+  .diagnostic-item {
+    padding: 12px;
+    border-radius: 14px;
   }
 
-  .practice-page.quick-mode .quick-nav-actions {
-    margin-top: 2px;
+  .diagnostic-head {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .practice-page.quick-mode .quick-nav-actions .secondary-button,
-  .practice-page.quick-mode .quick-nav-actions .action-button,
-  .practice-page.quick-mode .question-actions .secondary-button,
-  .practice-page.quick-mode .question-actions .action-button {
-    min-height: 44px;
-    padding: 10px 8px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    line-height: 1.2;
-  }
-}
-
-@media (max-width: 520px) {
-  .app-main {
-    padding: 14px;
-  }
-
-  .mobile-topbar {
-    margin-bottom: 8px;
-  }
-
-  .mobile-topbar-main {
-    gap: 8px;
-  }
-
-  .mobile-topbar-title {
-    font-size: 0.96rem;
-  }
-
-  .cloud-account-row {
-    grid-template-columns: 1fr;
-    row-gap: 6px;
-  }
-
-  .cloud-sync-inline-setting {
-    justify-self: start;
-  }
-
-  .cloud-sync-actions,
-  .backup-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .metric-label {
-    font-size: 0.78rem;
-  }
-
-  .metric-value {
-    font-size: 0.98rem;
-  }
-
-  .accuracy-bars {
-    gap: 6px;
-    grid-template-columns: repeat(auto-fit, minmax(38px, 1fr));
-  }
-
-  .accuracy-bar-track {
-    height: 96px;
-  }
-
-  .accuracy-bar-value,
-  .accuracy-bar-label {
-    font-size: 0.7rem;
-  }
-
-  .level-donut {
-    width: 150px;
-  }
-
-  .level-row {
-    grid-template-columns: 30px minmax(0, 1fr) 28px;
-    gap: 6px;
-  }
-
-  body.quick-mode-active .app-main {
-    padding: 12px;
-  }
-
-  body.quick-mode-active .mobile-topbar {
-    margin-bottom: 8px;
-  }
-
-  .practice-page.quick-mode {
-    min-height: calc(100svh - 64px);
-  }
-
-  .practice-page.quick-mode .quick-mode-card {
-    padding: 12px;
-    min-height: calc(100svh - 76px);
-  }
-
-  .practice-page:not(.quick-mode) .card {
-    padding: 14px;
-  }
-
-  .practice-page:not(.quick-mode) .practice-layout {
-    gap: 12px;
-  }
-
-  .practice-page:not(.quick-mode) .practice-topbar {
-    gap: 8px;
-  }
-
-  .practice-page:not(.quick-mode) .quick-mode-toggle {
-    min-height: 36px;
-    padding: 8px 10px;
-    font-size: 0.84rem;
-  }
-
-  .practice-page:not(.quick-mode) h3 {
-    font-size: 1.08rem;
-  }
-
-  .practice-page:not(.quick-mode) .question-body {
-    font-size: 0.95rem;
-  }
-
-  .practice-page:not(.quick-mode) .option-list {
-    gap: 12px;
-  }
-
-  .practice-page:not(.quick-mode) .option-button {
-    padding: 13px 12px;
-    font-size: 0.95rem;
-  }
-
-  .practice-page:not(.quick-mode) .question-actions {
-    gap: 10px;
-  }
-
-  .practice-page:not(.quick-mode) .question-actions .secondary-button,
-  .practice-page:not(.quick-mode) .question-actions .action-button {
-    min-height: 42px;
-    padding: 9px 6px;
-    font-size: 0.84rem;
-  }
-
-  .practice-page:not(.quick-mode) .feedback {
-    font-size: 0.9rem;
-  }
-
-  .practice-page:not(.quick-mode) .feedback .muted {
-    font-size: 0.8rem;
-  }
-
-  .practice-page.quick-mode .practice-layout {
-    gap: 14px;
-  }
-
-  .practice-page.quick-mode .practice-topbar {
-    gap: 8px;
-  }
-
-  .practice-page.quick-mode .quick-mode-tools {
-    gap: 6px;
-  }
-
-  .practice-page.quick-mode .quick-mode-mark-toggle,
-  .practice-page.quick-mode .quick-mode-toggle {
-    min-height: 36px;
-    padding: 8px 10px;
-    font-size: 0.84rem;
-  }
-
-  .practice-page.quick-mode .quick-mode-title {
-    font-size: 1.08rem;
-  }
-
-  .practice-page.quick-mode .question-body {
-    font-size: 0.95rem;
-  }
-
-  .practice-page.quick-mode .option-list {
-    gap: 12px;
-  }
-
-  .practice-page.quick-mode .option-button {
-    padding: 13px 12px;
-    font-size: 0.95rem;
-  }
-
-  .practice-page.quick-mode .quick-nav-actions,
-  .practice-page.quick-mode .question-actions {
-    gap: 10px;
-  }
-
-  .practice-page.quick-mode .quick-nav-actions .secondary-button,
-  .practice-page.quick-mode .quick-nav-actions .action-button,
-  .practice-page.quick-mode .question-actions .secondary-button,
-  .practice-page.quick-mode .question-actions .action-button {
-    min-height: 42px;
-    padding: 9px 6px;
-    font-size: 0.84rem;
+    gap: 4px;
   }
 }

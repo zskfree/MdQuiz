@@ -150,6 +150,14 @@ export function AppShell() {
           </div>
         ) : null}
         <Outlet />
+        <footer className="site-footer" aria-label="站点统计">
+          <span id="busuanzi_container_site_pv" style={{ display: 'none' }}>
+            PV: <span id="busuanzi_value_site_pv"></span>
+          </span>
+          <span id="busuanzi_container_site_uv" style={{ display: 'none' }}>
+            UV: <span id="busuanzi_value_site_uv"></span>
+          </span>
+        </footer>
       </main>
     </div>
   )
